@@ -1,44 +1,40 @@
 # @inzumer/prettier
 
-Shared [Oxfmt](https://oxc.rs) configuration for Inzumer projects. Oxfmt is written in Rust and
-formats like Prettier; projects still on Prettier stay on `@inzumer/prettier@1`.
+Shared [Oxfmt](https://oxc.rs) format for Inzumer projects. Import it and there is nothing else to
+configure. Projects still on Prettier stay on `@inzumer/prettier@1`.
 
-## Install
+## Use
 
 ```sh
-pnpm add -D @inzumer/prettier oxfmt
+pnpm add -D @inzumer/prettier
 ```
-
-Needs Node 22.18 or later.
-
-## Usage
 
 ```ts
-// oxfmt.config.ts (oxfmt.config.mts without "type": "module")
-import { format } from '@inzumer/prettier';
-
-export default format({
-  aliases: ['@components', '@utils'],
-  tailwind: './src/styles/global.css',
-});
+// oxfmt.config.mts
+export { default } from '@inzumer/prettier';
 ```
 
-| Option           | What it does                                                                        |
-| ---------------- | ----------------------------------------------------------------------------------- |
-| `aliases`        | The project's import aliases, sorted after `@inzumer/*`. `[]` when it has none      |
-| `tailwind`       | Path of the Tailwind 4 stylesheet; sorts the classes. Leave it out without Tailwind |
-| Any Oxfmt option | Replaces the shared one (`printWidth`, `ignorePatterns`, `overrides`…)              |
+```json
+{ "scripts": { "format": "oxfmt", "format:check": "oxfmt --check" } }
+```
 
-With no options, `export { default } from '@inzumer/prettier'` is enough.
+Oxfmt comes with this package: do not install it in the project, so there is a single copy and a
+single version. Needs Node 22.18 or later.
+
+## What it does
 
 - 100 columns, single quotes, trailing commas, LF.
-- Imports: built-ins, packages, `@inzumer/*`, aliases, relative.
+- Sorts imports: built-ins, packages, `@inzumer/*`, aliases, relative. An `@name` that is not in
+  `package.json` is an alias.
+- Sorts Tailwind classes when the project has `tailwindcss` and a stylesheet in `src` that imports it.
 - TypeScript, JSON, CSS, Markdown, MDX and Astro need no plugins.
+
+Run it from the folder of that `package.json`.
 
 ## Moving from version 1
 
-1. Remove `prettier` and its plugins; add `oxfmt`.
-2. Replace `prettier.config.mjs` or `.prettierrc.json` with `oxfmt.config.ts`. `.prettierignore` still
+1. Remove `prettier` and its plugins.
+2. Replace `prettier.config.mjs` or `.prettierrc.json` with the file above. `.prettierignore` still
    works.
 3. `prettier --write .` is `oxfmt`, and `prettier --check .` is `oxfmt --check`.
 
