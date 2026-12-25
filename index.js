@@ -1,6 +1,8 @@
-const DEFAULT_ALIASES = ['@components', '@themes', '@tokens', '@theme-types', '@utils', '@styles'];
+import { readProject } from './project.js';
 
-const BASE = {
+const { scopedPackages, stylesheet } = readProject(process.cwd());
+
+export default {
   semi: true,
   singleQuote: true,
   jsxSingleQuote: false,
@@ -15,34 +17,24 @@ const BASE = {
   proseWrap: 'preserve',
   htmlWhitespaceSensitivity: 'css',
   sortPackageJson: false,
+  ...(stylesheet && { sortTailwindcss: { stylesheet } }),
+  sortImports: {
+    newlinesBetween: false,
+    customGroups: [
+      { groupName: 'inzumer', elementNamePattern: ['@inzumer/**'] },
+      ...(scopedPackages.length > 0
+        ? [{ groupName: 'scoped', elementNamePattern: scopedPackages }]
+        : []),
+      { groupName: 'aliases', elementNamePattern: ['@*', '@*/**'] },
+    ],
+    groups: [
+      'builtin',
+      ['external', ...(scopedPackages.length > 0 ? ['scoped'] : [])],
+      'inzumer',
+      ['aliases', 'internal', 'subpath'],
+      ['parent', 'sibling', 'index', 'style'],
+      'unknown',
+    ],
+  },
+  ignorePatterns: ['CHANGELOG.md', 'pnpm-lock.yaml', '**/vendor/**'],
 };
-
-const aliasGroup = (aliases) => ({
-  groupName: 'aliases',
-  elementNamePattern: aliases.flatMap((alias) => [alias, `${alias}/**`]),
-});
-
-const sortImports = (aliases) => ({
-  newlinesBetween: false,
-  customGroups: [
-    { groupName: 'inzumer', elementNamePattern: ['@inzumer/**'] },
-    ...(aliases.length > 0 ? [aliasGroup(aliases)] : []),
-  ],
-  groups: [
-    'builtin',
-    'external',
-    'inzumer',
-    [...(aliases.length > 0 ? ['aliases'] : []), 'internal', 'subpath'],
-    ['parent', 'sibling', 'index', 'style'],
-    'unknown',
-  ],
-});
-
-export const format = ({ aliases = DEFAULT_ALIASES, tailwind, ...options } = {}) => ({
-  ...BASE,
-  sortImports: sortImports(aliases),
-  ...(tailwind && { sortTailwindcss: { stylesheet: tailwind } }),
-  ...options,
-});
-
-export default format();
