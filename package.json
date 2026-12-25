@@ -1,6 +1,6 @@
 {
   "name": "@inzumer/prettier",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Shared Oxfmt configuration for Inzumer projects (import and Tailwind order included)",
   "license": "MIT",
   "author": "Nahuel Zamuner <inzumer@gmail.com>",
