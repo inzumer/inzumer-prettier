@@ -1,11 +1,11 @@
 # CLAUDE.md
 
-`inzumer-prettier`: the `@inzumer/prettier` package (shared prettier configuration for inzumer projects (import order included)). Shared packages follow
-`inzumer-<name>` → `@inzumer/<name>`; consumers are the Inzumer projects (Milimon, Zamuner) and the
-other `inzumer-*` packages.
+`@inzumer/prettier`: shared Oxfmt configuration. Everything is in `index.js`; what changes per project
+(`aliases`, `tailwind`) is an option of `format()`, never a copy of the file.
 
-- Changing a rule or option affects every consumer: prefer additive changes, and use a
-  `major` changeset for anything that would break their builds.
-- `pnpm check` validates the package; `pnpm format` formats it.
-- Conventional Commits for commits and PR titles; work on branches and open PRs to `main`.
-- Every published change needs a changeset. Never commit or push unless asked.
+- No comments, JSDoc included: names and types say it.
+- An option that reformats the consumers' code goes in a `major` changeset.
+- No plugins or runtime dependencies, and `pnpm audit` at 0.
+- `pnpm check` passes before every PR. `pnpm format` formats.
+- Branch and PR to `main`, Conventional Commits, and a changeset for every published change.
+- Commit or push only when asked.

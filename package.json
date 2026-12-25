@@ -1,7 +1,7 @@
 {
   "name": "@inzumer/prettier",
   "version": "1.0.0",
-  "description": "Shared Prettier configuration for Inzumer projects (import order included)",
+  "description": "Shared Oxfmt configuration for Inzumer projects (import and Tailwind order included)",
   "license": "MIT",
   "author": "Nahuel Zamuner <inzumer@gmail.com>",
   "homepage": "https://github.com/inzumer/inzumer-prettier#readme",
@@ -18,28 +18,35 @@
   },
   "packageManager": "pnpm@9.15.9",
   "engines": {
-    "node": ">=20"
+    "node": ">=22.18"
   },
-  "main": "index.json",
+  "main": "./index.js",
   "exports": {
-    ".": "./index.json"
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
   },
   "files": [
-    "index.json",
+    "index.js",
+    "index.d.ts",
     "README.md",
     "LICENSE"
   ],
-  "dependencies": {
-    "@ianvs/prettier-plugin-sort-imports": "^4.7.1"
-  },
   "scripts": {
-    "check": "prettier --config index.json --check .",
-    "format": "prettier --config index.json --write .",
+    "check": "oxfmt --check && node --test",
+    "test": "node --test",
+    "format": "oxfmt",
     "changeset": "changeset",
     "release": "changeset publish"
   },
+  "type": "module",
+  "types": "./index.d.ts",
+  "peerDependencies": {
+    "oxfmt": ">=0.84.0"
+  },
   "devDependencies": {
-    "@changesets/cli": "^3.0.3",
-    "prettier": "^3.9.9"
+    "@changesets/cli": "^3.2.0",
+    "oxfmt": "^0.84.0"
   }
 }
